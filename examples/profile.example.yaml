@@ -1,0 +1,113 @@
+# profile.example.yaml — copy to `profile.yaml` and fill with YOUR real data.
+# This is the single source of truth for personal / application facts.
+# Use `null` for anything unknown. Never let an agent guess.
+#
+# Pipeline: python scripts/facts.py  ->  facts.json  ->  python scripts/plan.py  ->  plans/<site>/*.mjs
+
+personal:
+  first_name: First          # e.g. "Peiwu"
+  middle_name: null
+  last_name: Last            # e.g. "Zhu"
+  preferred_name: 你的姓名    # preferred display name
+  email: you@example.com
+  phone: "13800000000"
+  gender: 男                  # 男 / 女
+  birth_date: 2000-01-01
+  id_card:
+    type: 居民身份证
+    number: "000000000000000000"   # keep as string, never a number
+
+address:
+  address_line_1: 大学名称 + 校区
+  address_line_2: null
+  city: 城市
+  state_province: 省份
+  postal_code: null
+  country: 中国
+  country_for_form: 中国大陆   # exact wording used by the ATS form
+
+links:
+  linkedin: null
+  github: null
+  portfolio: null
+  other: []
+
+work_authorization:
+  country: 中国
+  authorized_to_work: true
+  require_sponsorship_now: false
+  require_sponsorship_future: false
+  visa_status: null
+
+preferences:
+  target_roles:
+    - 目标岗位1
+  desired_work_locations:
+    - 北京
+  accept_job_adjustment: true
+  acceptable_job_type_1: 技术方向
+  acceptable_job_type_2: null
+  willing_to_relocate: null
+  willing_to_work_remote: null
+  earliest_start_date: 2027-07
+  desired_salary: 300000       # annual, CNY
+  salary_currency: CNY
+
+application_defaults:
+  previously_worked_for_company: false
+  previously_interned_at_company: false
+  campus_ambassador: false
+  relatives_at_company: false
+  referred_by_employee: null
+  referral_name: null
+  notice_period: null
+
+demographics_optional:
+  gender: 男
+  race_ethnicity: null
+  veteran_status: null
+  disability_status: null
+
+english_skills:
+  level: CET6
+  score: 425
+
+skills:
+  programming_languages:
+    - name: Python
+      proficiency: 精通
+    - name: C++
+      proficiency: 熟练
+  it_skills:
+    - name: PyTorch
+      proficiency: 精通
+    - name: SQL
+      proficiency: 熟练
+    - name: Git
+      proficiency: 熟练
+
+info_source: 招聘官网   # "从哪儿获知此招聘信息" 下拉选项
+
+education:
+  - degree: 本科
+    school: 本科院校
+    department: 学院
+    major: 专业
+    cultivation_method: 全日制
+    start: 2020-09
+    end: 2024-06
+  - degree: 硕士研究生
+    school: 研究生院校
+    department: 学院
+    major: 专业
+    cultivation_method: 全日制
+    start: 2024-09
+    end: 2027-06
+
+self_evaluation: >-
+  一句话概括背景，重点写：研究方向、核心技术栈、相关实习/项目成果、性格优势。
+  例如"XX大学XX专业硕士在读，主攻XX方向，具备……完整实践经验，学习能力强。"
+
+documents:
+  resume: "./resume.pdf"
+  resume_uploaded: true

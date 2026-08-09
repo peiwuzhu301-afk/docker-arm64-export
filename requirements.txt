@@ -1,0 +1,4 @@
+# Python requirements for the facts/plan pipeline.
+# Install:  python -m pip install -r requirements.txt
+pyyaml>=6.0
+pypdf>=4.0
